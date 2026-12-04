@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Y&amp;JF Studios | Creative Studio</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:#070b14;color:#f8fafc;line-height:1.55;overflow-x:hidden;background-image:linear-gradient(rgba(7,11,20,.82),rgba(7,11,20,.92)),url('fondo.jpg'),url('fondo.jpeg');background-size:cover;background-position:center;background-attachment:scroll}
+a{text-decoration:none;color:inherit;cursor:pointer}
+.w{max-width:1100px;margin:auto;padding:0 16px}
+
+/* Pantalla de entrada (Intro) */
+#intro-splash{position:fixed;inset:0;z-index:9999;background:#050811;display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity .55s ease,visibility .55s ease}
+#intro-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-box{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:2px solid #eab308;box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 35px rgba(250,204,21,.22);background:#000}
+.intro-box video{width:100%;height:100%;object-fit:cover;display:block}
+.intro-controls{position:absolute;top:14px;right:14px;left:14px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.intro-btn{pointer-events:auto;background:rgba(7,11,20,.86);color:#fde047;border:1.5px solid #facc15;padding:7px 14px;border-radius:99px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px)}
+.intro-btn:hover,.intro-btn.active{background:#facc15;color:#090d16}
+
+/* Barra superior con logo completo */
+header{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.94);backdrop-filter:blur(10px);border-bottom:2px solid #eab308}
+.nav-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:.3px}
+.brand-avatar{width:54px;height:40px;border-radius:9px;object-fit:contain;border:2px solid #facc15;box-shadow:0 0 12px rgba(250,204,21,.45);background:#090d16;padding:2px}
+.brand span{color:#38bdf8}
+.brand em{font-style:normal;color:#facc15}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{color:#e2e8f0;font-weight:700;text-transform:uppercase;font-size:12px}
+nav a:hover{color:#facc15}
+
+/* Portada con fondo y logo en relieve */
+.hero{padding:52px 0;border-bottom:1px solid rgba(250,204,21,.25)}
+.hero-box{background:rgba(10,16,31,.82);border:1.5px solid rgba(250,204,21,.45);border-radius:20px;padding:28px 22px;box-shadow:0 20px 45px rgba(0,0,0,.55);display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:center}
+.tag{display:inline-block;background:rgba(56,189,248,.14);color:#38bdf8;border:1px solid rgba(56,189,248,.4);padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:12px}
+h1{margin:0 0 12px;font-size:clamp(28px,4.5vw,42px);line-height:1.12}
+h1 span{color:#38bdf8}
+h1 em{font-style:normal;color:#facc15}
+.lead{color:#cbd5e1;font-size:15px;margin:0 0 18px}
+.pillars{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pillars span{background:rgba(15,23,42,.9);border:1px solid rgba(250,204,21,.35);color:#fde047;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:800;font-size:13px;text-transform:uppercase;border:none;transition:.2s}
+.btn-gold{background:linear-gradient(135deg,#facc15,#eab308);color:#090d16}
+.btn-blue{background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff}
+.btn-dark{background:#0f172a;color:#38bdf8;border:1.5px solid #38bdf8}
+.btn-wa{background:#25d366;color:#071a0e}
+
+/* Logo amplio y completo sin recortes */
+.profile-stage{display:flex;justify-content:center;align-items:center;padding:8px;width:100%}
+.profile-frame{position:relative;width:100%;max-width:440px;aspect-ratio:4/3;border-radius:26px;padding:5px;background:linear-gradient(135deg,#38bdf8,#facc15,#2563eb);box-shadow:0 22px 45px rgba(0,0,0,.75),0 0 28px rgba(250,204,21,.22);display:flex;overflow:hidden}
+.profile-inner{width:100%;height:100%;border-radius:21px;overflow:hidden;background:#090d16;display:flex;align-items:center;justify-content:center;padding:6px}
+.profile-inner img{width:100%;height:100%;object-fit:contain;transform:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.85)) contrast(1.05);display:block}
+
+/* Secciones */
+section.sec{padding:52px 0;border-bottom:1px solid rgba(148,163,184,.12)}
+.ti{text-align:center;font-size:26px;text-transform:uppercase;margin:0 0 8px}
+.ti span{color:#38bdf8}
+.ti em{font-style:normal;color:#facc15}
+.sub{text-align:center;color:#94a3b8;font-size:14px;margin:0 auto 28px;max-width:620px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+
+/* Servicios */
+.srv{background:rgba(13,20,38,.92);border:1px solid #1e293b;border-top:4px solid #38bdf8;border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.srv.gold-top{border-top-color:#facc15}
+.srv h3{margin:0 0 8px;font-size:18px;color:#fff}
+.srv p{margin:0 0 14px;color:#94a3b8;font-size:13px}
+.srv ul{margin:0 0 16px;padding-left:18px;color:#e2e8f0;font-size:13px}
+.srv li{margin-bottom:5px}
+.srv-foot{margin-top:auto}
+
+/* Filtros */
+.flt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.fb{background:#0f172a;color:#cbd5e1;border:1.5px solid #334155;padding:7px 15px;border-radius:99px;font-weight:700;font-size:12px;cursor:pointer;text-transform:uppercase}
+.fb.act,.fb:hover{background:#facc15;color:#090d16;border-color:#facc15}
+
+/* Proyectos */
+.card{background:rgba(13,20,38,.94);border:1px solid #1e293b;border-top:4px solid #38bdf8;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.logo-card{border-top-color:#facc15}
+.thumb{height:175px;background:#111b33;display:flex;align-items:center;justify-content:center;position:relative;color:#94a3b8;font-size:12px;padding:26px 12px 12px;text-align:center}
+.thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pill{position:absolute;top:8px;left:8px;z-index:2;background:#070b14;border:1px solid #facc15;color:#facc15;font-size:10px;font-weight:800;padding:3px 8px;border-radius:5px;text-transform:uppercase}
+.cbody{padding:16px;flex:1;display:flex;flex-direction:column}
+.cbody h3{margin:0 0 6px;font-size:17px}
+.cbody p{margin:0 0 14px;color:#94a3b8;font-size:13px}
+.cfoot{margin-top:auto;padding-top:10px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{font-size:12px;font-weight:700;color:#38bdf8}
+
+/* Contacto */
+.cta{background:rgba(13,20,38,.94);border:2px solid #facc15;border-radius:18px;padding:28px 18px;text-align:center}
+.cta h2{margin:0 0 8px;font-size:24px;text-transform:uppercase}
+.cta p{margin:0 auto 18px;color:#cbd5e1;max-width:560px;font-size:14px}
+.wa-numbers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#e2e8f0}
+.wa-numbers span{background:rgba(15,23,42,.9);border:1px solid #334155;padding:6px 12px;border-radius:8px}
+
+footer{background:#060911;text-align:center;padding:20px 16px 72px;color:#94a3b8;font-size:13px}
+.wa{position:fixed;right:14px;bottom:14px;background:#25d366;color:#071a0e;font-weight:800;padding:11px 16px;border-radius:99px;font-size:13px;z-index:100;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+
+@media(min-width:768px){
+  body{background-attachment:fixed}
+}
+</style>
+</head>
+<body>
+
+<div id="intro-splash">
+  <div class="intro-box">
+    <div class="intro-controls">
+      <button type="button" id="sound-btn" class="intro-btn" onclick="alternarSonido()">🔊 Activar sonido</button>
+      <button type="button" class="intro-btn" onclick="cerrarIntro()">Saltar intro</button>
+    </div>
+    <video id="intro-video" src="intro.mp4" autoplay muted playsinline onended="cerrarIntro()" onerror="cerrarIntro()"></video>
+  </div>
+</div>
+
+<header>
+  <div class="w nav-wrap">
+    <a href="#inicio" class="brand">
+      <img src="perfil.jpeg" alt="Y&amp;JF Studios" class="brand-avatar" onerror="this.remove()">
+      <span>Y&amp;JF</span> <em>STUDIOS</em>
+    </a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section id="inicio" class="hero">
+  <div class="w">
+    <div class="hero-box">
+      <div>
+        <span class="tag">Creative Studio • Tu Idea, Nuestra Pasión</span>
+        <h1><span>Y&amp;JF</span> <em>Studios</em></h1>
+        <p class="lead">Diseño web, creación de logos e identidad visual, edición de video, fotografía y audio. Unimos creatividad y técnica para llevar tu proyecto al siguiente nivel.</p>
+        <div class="pillars">
+          <span>🌐 Diseño Web</span>
+          <span>🎨 Logos &amp; Arte</span>
+          <span>🎬 Edición de Video</span>
+          <span>📷 Fotografía</span>
+          <span>🎙️ Audio</span>
+        </div>
+        <div class="btns">
+          <a href="#portafolio" class="btn btn-blue">Ver Portafolio</a>
+          <a onclick="irWA('Hola Y&JF Studios, quiero cotizar una página web', WA_WEB)" class="btn btn-gold">Cotizar Web</a>
+          <a onclick="irWA('Hola Y&JF Studios, quiero cotizar un logo o diseño', WA_LOGO)" class="btn btn-dark">Cotizar Logo</a>
+        </div>
+      </div>
+
+      <div class="profile-stage">
+        <div class="profile-frame">
+          <div class="profile-inner">
+            <img src="perfil.jpeg" alt="Emblema Y&amp;JF Studios" onerror="this.style.display='none'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="sec">
+  <div class="w">
+    <h2 class="ti">Qué hacemos en <span>Y&amp;JF</span> <em>Studios</em></h2>
+    <p class="sub">Trabajo en equipo para entregar páginas web funcionales y diseños de marca con carácter.</p>
+    <div class="gr">
+      <div class="srv">
+        <h3>Diseño y Desarrollo Web</h3>
+        <p>Páginas web, catálogos y tiendas estáticas rápidas, adaptadas a celular y conectadas a WhatsApp.</p>
+        <ul>
+          <li>Catálogos de productos y vitrinas</li>
+          <li>Diseño responsivo en móvil y PC</li>
+          <li>Publicación en línea lista para compartir</li>
+        </ul>
+        <div class="srv-foot"><a onclick="irWA('Hola Y&JF Studios, me interesa cotizar una página web', WA_WEB)" class="btn btn-blue" style="padding:8px 14px">Cotizar Web</a></div>
+      </div>
+
+      <div class="srv gold-top">
+        <h3>Logos e Identidad Visual</h3>
+        <p>Creación de logotipos, emblemas y piezas gráficas para que tu marca destaque.</p>
+        <ul>
+          <li>Logotipos originales y rediseño</li>
+          <li>Banners, portadas y artes promocionales</li>
+          <li>Estilo visual coherente para tu marca</li>
+        </ul>
+        <div class="srv-foot"><a onclick="irWA('Hola Y&JF Studios, me interesa cotizar un logo o identidad visual', WA_LOGO)" class="btn btn-gold" style="padding:8px 14px">Cotizar Logo</a></div>
+      </div>
+
+      <div class="srv">
+        <h3>Multimedia y Producción</h3>
+        <p>Apoyo creativo en edición de video, fotografía y audio para potenciar tu presencia digital.</p>
+        <ul>
+          <li>Edición de videos y piezas promocionales</li>
+          <li>Tratamiento de imagen y fotografía</li>
+          <li>Audio limpio para contenido y promos</li>
+        </ul>
+        <div class="srv-foot"><a onclick="irWA('Hola Y&JF Studios, quiero consultar sobre multimedia y proyectos', WA_WEB)" class="btn btn-dark" style="padding:8px 14px">Consultar</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portafolio" class="sec">
+  <div class="w">
+    <h2 class="ti"><span>Portafolio</span> <em>Y&amp;JF</em></h2>
+    <p class="sub">Muestras de la calidad de páginas web y diseños de logos que realizamos.</p>
+
+    <div class="flt">
+      <button class="fb act" onclick="filtrar('todos',this)">Todos</button>
+      <button class="fb" onclick="filtrar('web',this)">Páginas Web</button>
+      <button class="fb" onclick="filtrar('logo',this)">Logos y Diseño</button>
+    </div>
+
+    <div class="gr">
+      <article class="card" data-cat="web">
+        <div class="thumb">
+          <span class="pill">Página Web</span>
+          <img src="web-henry.jpeg" alt="Henry Wheels" onerror="this.remove()">
+          <span>Sube captura web-henry.jpeg</span>
+        </div>
+        <div class="cbody">
+          <h3>Henry Wheels (HenryWH)</h3>
+          <p>Catálogo multipágina con sección especial, tienda y botones directos a WhatsApp.</p>
+          <div class="cfoot">
+            <span class="mini">Web en vivo</span>
+            <a href="https://yxzidev.github.io/HenryWH/" target="_blank" rel="noopener" class="btn btn-blue" style="padding:7px 12px">Abrir Web</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card logo-card" data-cat="logo">
+        <div class="thumb">
+          <span class="pill">Logo &amp; Arte</span>
+          <img src="logo-muestra1.jpeg" alt="Logo Muestra 1" onerror="this.remove()">
+          <span>Sube imagen logo-muestra1.jpeg</span>
+        </div>
+        <div class="cbody">
+          <h3>Identidad Visual y Logotipo</h3>
+          <p>Diseño de emblema y tipografía para marcas, negocios y proyectos digitales.</p>
+          <div class="cfoot">
+            <span class="mini" style="color:#facc15">Diseño de Logo</span>
+            <a onclick="irWA('Hola Y&JF Studios, quiero cotizar un logo', WA_LOGO)" class="btn btn-gold" style="padding:7px 12px">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="web">
+        <div class="thumb">
+          <span class="pill">Página Web</span>
+          <img src="web-muestra2.jpeg" alt="Web Muestra 2" onerror="this.remove()">
+          <span>Sube captura web-muestra2.jpeg</span>
+        </div>
+        <div class="cbody">
+          <h3>Web Comercial / Catálogo</h3>
+          <p>Diseño limpio, navegación clara y estructura lista para mostrar productos o servicios.</p>
+          <div class="cfoot">
+            <span class="mini">Desarrollo Web</span>
+            <a onclick="irWA('Hola Y&JF Studios, quiero cotizar una web comercial', WA_WEB)" class="btn btn-blue" style="padding:7px 12px">Cotizar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card logo-card" data-cat="logo">
+        <div class="thumb">
+          <span class="pill">Branding</span>
+          <img src="logo-muestra2.jpeg" alt="Logo Muestra 2" onerror="this.remove()">
+          <span>Sube imagen logo-muestra2.jpeg</span>
+        </div>
+        <div class="cbody">
+          <h3>Logo y Piezas Gráficas</h3>
+          <p>Artes visuales con estilo definido para acompañar lanzamientos y redes sociales.</p>
+          <div class="cfoot">
+            <span class="mini" style="color:#facc15">Identidad Visual</span>
+            <a onclick="irWA('Hola Y&JF Studios, quiero cotizar logo y diseño', WA_LOGO)" class="btn btn-gold" style="padding:7px 12px">Cotizar</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="sec">
+  <div class="w">
+    <div class="cta">
+      <h2>Tu Idea, Nuestra Pasión</h2>
+      <p>Escríbenos a <strong>Y&amp;JF Studios</strong> por WhatsApp y cotiza tu página web, logotipo o proyecto completo.</p>
+      <div class="btns" style="justify-content:center">
+        <a onclick="irWA('Hola Y&JF Studios, quiero cotizar una página web', WA_WEB)" class="btn btn-wa">WhatsApp Web (+58)</a>
+        <a onclick="irWA('Hola Y&JF Studios, quiero cotizar un logotipo o diseño', WA_LOGO)" class="btn btn-gold">WhatsApp Logos (+1)</a>
+      </div>
+      <div class="wa-numbers">
+        <span>📱 +58 04128643660</span>
+        <span>📱 +1 (469) 792-7499</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">© <span id="yr"></span> <strong>Y&amp;JF Studios</strong> — Creative Studio • Diseño Web &amp; Logos.</div>
+</footer>
+
+<a onclick="irWA('Hola Y&JF Studios, vengo desde su portafolio web', WA_WEB)" class="wa">WhatsApp</a>
+
+<script>
+const WA_WEB = "584128643660";
+const WA_LOGO = "14697927499";
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function alternarSonido(){
+  const vid = document.getElementById('intro-video');
+  const btn = document.getElementById('sound-btn');
+  if(!vid) return;
+  vid.muted = !vid.muted;
+  if(!vid.muted){
+    vid.volume = 1;
+    vid.play().catch(() => {});
+    if(btn){
+      btn.textContent = "🔇 Silenciar";
+      btn.classList.add("active");
+    }
+  } else if(btn){
+    btn.textContent = "🔊 Activar sonido";
+    btn.classList.remove("active");
+  }
+}
+
+function cerrarIntro(){
+  const splash = document.getElementById('intro-splash');
+  const vid = document.getElementById('intro-video');
+  if(!splash || splash.classList.contains('hide')) return;
+  splash.classList.add('hide');
+  if(vid) vid.pause();
+  setTimeout(() => { splash.style.display = 'none'; }, 600);
+}
+
+setTimeout(() => {
+  const vid = document.getElementById('intro-video');
+  if(vid && vid.paused){
+    cerrarIntro();
+  }
+}, 2500);
+
+function irWA(msg, num){
+  const destino = num || WA_WEB;
+  window.open("https://wa.me/" + destino + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function filtrar(cat, btn){
+  document.querySelectorAll('.fb').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  document.querySelectorAll('#portafolio .card').forEach(card => {
+    card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>
